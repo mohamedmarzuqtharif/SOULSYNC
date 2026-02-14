@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 346 77% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 90%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 20 50% 70%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 346 77% 60%;
+    --chart-1: 346 77% 60%;
+    --chart-2: 20 50% 70%;
+    --chart-3: 0 0% 55%;
+    --chart-4: 346 60% 45%;
+    --chart-5: 20 40% 55%;
+    --radius: 0.75rem;
+    --love-glow: 346 77% 60%;
+    --love-soft: 346 40% 20%;
+    --sidebar-background: 0 0% 6%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 346 77% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 346 77% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom love theme utilities */
+@layer utilities {
+  .love-glow {
+    box-shadow: 0 0 40px hsl(346 77% 60% / 0.15),
+                0 0 80px hsl(346 77% 60% / 0.08);
+  }
+  .love-glow-strong {
+    box-shadow: 0 0 30px hsl(346 77% 60% / 0.3),
+                0 0 60px hsl(346 77% 60% / 0.15);
+  }
+  .text-glow {
+    text-shadow: 0 0 20px hsl(346 77% 60% / 0.4),
+                 0 0 40px hsl(346 77% 60% / 0.2);
+  }
+  .glass {
+    background: hsl(0 0% 100% / 0.04);
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(0 0% 100% / 0.08);
+  }
+  .glass-strong {
+    background: hsl(0 0% 100% / 0.07);
+    backdrop-filter: blur(24px);
+    border: 1px solid hsl(0 0% 100% / 0.12);
+  }
+}
