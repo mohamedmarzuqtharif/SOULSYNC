@@ -4,14 +4,18 @@ CREATE TABLE IF NOT EXISTS public.memories (
   your_name TEXT NOT NULL,
   lover_name TEXT NOT NULL,
   message TEXT NOT NULL DEFAULT '',
-  images TEXT[] DEFAULT '{}',
+  images TEXT[] DEFAULT ARRAY[]::TEXT[],
   music_url TEXT DEFAULT '',
   unique_id TEXT NOT NULL UNIQUE,
   created_at TIMESTAMPTZ DEFAULT now()
 );
 
--- Allow public read access (anyone with the unique link can view)
+-- Enable RLS
 ALTER TABLE public.memories ENABLE ROW LEVEL SECURITY;
+
+-- Drop existing policies if they exist to avoid conflicts
+DROP POLICY IF EXISTS "memories_select_public" ON public.memories;
+DROP POLICY IF EXISTS "memories_insert_public" ON public.memories;
 
 -- Anyone can read a memory (shareable links)
 CREATE POLICY "memories_select_public"
