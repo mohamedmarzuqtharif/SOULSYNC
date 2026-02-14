@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Link from "next/link"
 import { Heart } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -53,18 +54,22 @@ export function HeroSection() {
         {/* CTA Buttons */}
         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
           <Button
+            asChild
             size="lg"
             className="love-glow-strong gap-2 bg-primary px-8 py-6 text-lg font-semibold text-primary-foreground transition-all hover:bg-primary/90"
           >
-            <Heart className="h-5 w-5 fill-current" />
-            Create Your SoulSync
+            <Link href="/create">
+              <Heart className="h-5 w-5 fill-current" />
+              Create Your SoulSync
+            </Link>
           </Button>
           <Button
+            asChild
             variant="outline"
             size="lg"
             className="border-border/50 px-8 py-6 text-lg text-foreground hover:bg-secondary"
           >
-            See How It Works
+            <a href="#features">See How It Works</a>
           </Button>
         </div>
 
